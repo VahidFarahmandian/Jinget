@@ -164,4 +164,55 @@ public class DateTimeUtilityTests
         var result = DateTimeUtility.ToGregorianDate(null);
         Assert.IsNull(result);
     }
+
+    [TestMethod]
+    [DataRow("23.5", 23, 30)]
+    [DataRow("1.25", 1, 15)]
+    [DataRow("2.75", 2, 45)]
+    [DataRow("0.5", 0, 30)]
+    [DataRow("10", 10, 0)]
+    [DataRow("0", 0, 0)]
+    public void should_return_timespan_for_valid_decimal_hours(
+        string input,
+        int expectedHours,
+        int expectedMinutes)
+    {
+        TimeSpan expectedResult = new(expectedHours, expectedMinutes, 0);
+
+        var result = DateTimeUtility.ToTimeSpan(input);
+
+        Assert.AreEqual(expectedResult, result);
+    }
+
+    [TestMethod]
+    [DataRow("invalid")]
+    [DataRow("")]
+    [DataRow(" ")]
+    [DataRow("23.abc")]
+    public void should_return_null_for_invalid_decimal_hours(string input)
+    {
+        var result = DateTimeUtility.ToTimeSpan(input);
+
+        Assert.IsNull(result);
+    }
+
+    [TestMethod]
+    public void should_return_null_for_null_decimal_hours()
+    {
+        string? input = null;
+
+        var result = DateTimeUtility.ToTimeSpan(input);
+
+        Assert.IsNull(result);
+    }
+
+    [TestMethod]
+    public void should_return_null_for_decimal_hours_with_comma_separator()
+    {
+        string input = "23,5";
+
+        var result = DateTimeUtility.ToTimeSpan(input);
+
+        Assert.IsNull(result);
+    }
 }

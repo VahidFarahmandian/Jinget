@@ -135,4 +135,23 @@ public static class DateTimeUtility
         "شَوَّال", "ذُو ٱلْقَعْدَة", "ذُو ٱلْحِجَّة",
         "",
     ];
+
+    /// <summary>
+    /// Converts a decimal hour value (e.g., "23.5") to a TimeSpan (23:30:00).
+    /// </summary>
+    /// <param name="value">The decimal hour value.</param>
+    /// <returns>A TimeSpan representing the duration, or null if the input is invalid.</returns>
+    public static TimeSpan? ToTimeSpan(string? value)
+    {
+        if (!decimal.TryParse(
+                value,
+                NumberStyles.Number,
+                CultureInfo.InvariantCulture,
+                out var hours))
+        {
+            return null;
+        }
+
+        return TimeSpan.FromHours((double)hours);
+    }
 }
