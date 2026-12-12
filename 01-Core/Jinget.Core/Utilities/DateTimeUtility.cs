@@ -143,6 +143,7 @@ public static class DateTimeUtility
     /// <returns>A TimeSpan representing the duration, or null if the input is invalid.</returns>
     public static TimeSpan? ToTimeSpan(string? value)
     {
+        value = value?.Replace(",", ".");
         if (!decimal.TryParse(
                 value,
                 NumberStyles.Number,

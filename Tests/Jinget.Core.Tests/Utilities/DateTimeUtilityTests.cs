@@ -167,6 +167,7 @@ public class DateTimeUtilityTests
 
     [TestMethod]
     [DataRow("23.5", 23, 30)]
+    [DataRow("23,5", 23, 30)]
     [DataRow("1.25", 1, 15)]
     [DataRow("2.75", 2, 45)]
     [DataRow("0.5", 0, 30)]
@@ -200,16 +201,6 @@ public class DateTimeUtilityTests
     public void should_return_null_for_null_decimal_hours()
     {
         string? input = null;
-
-        var result = DateTimeUtility.ToTimeSpan(input);
-
-        Assert.IsNull(result);
-    }
-
-    [TestMethod]
-    public void should_return_null_for_decimal_hours_with_comma_separator()
-    {
-        string input = "23,5";
 
         var result = DateTimeUtility.ToTimeSpan(input);
 
